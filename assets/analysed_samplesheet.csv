@@ -1,0 +1,13 @@
+sample,target,comparison,files
+Y_vs_O_k4me1,k4me1,y_vs_o,Y_vs_O_k4me1.tsv
+Y_vs_G_k4me1,k4me1,y_vs_g,Y_vs_g_k4me1.tsv
+O_vs_G_k4me1,k4me1,o_vs_g,O_vs_G_k4me1.tsv
+Y_vs_O_k27ac,k27ac,y_vs_o,Y_vs_O_k27ac.tsv
+Y_vs_G_k27ac,k27ac,y_vs_g,Y_vs_g_k27ac.tsv
+O_vs_G_k27ac,k27ac,o_vs_g,O_vs_G_k27ac.tsv
+Y_vs_O_RNA,RNA,y_vs_o,Y_vs_O_RNA.tsv
+Y_vs_G_RNA,RNA,y_vs_g,Y_vs_g_RNA.tsv
+O_vs_G_RNA,RNA,o_vs_g,O_vs_G_RNA.tsv
+Y_vs_O_DNA,DNA,y_vs_o,Y_vs_O_DNA.tsv
+Y_vs_G_DNA,DNA,y_vs_g,Y_vs_g_DNA.tsv
+O_vs_G_DNA,DNA,o_vs_g,O_vs_G_DNA.tsv

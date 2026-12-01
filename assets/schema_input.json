@@ -1,8 +1,8 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/nf-core/epigenator/master/assets/schema_input.json",
-    "title": "nf-core/epigenator pipeline - params.input schema",
-    "description": "Schema for the file provided with params.input",
+    "$id": "https://raw.githubusercontent.com/schuttedb/epigenator/master/assets/schema_input.json",
+    "title": "EpiGenator pipeline - params.input schema",
+    "description": "Schema for the samplesheet provided with params.input",
     "type": "array",
     "items": {
         "type": "object",
@@ -12,6 +12,36 @@
                 "pattern": "^\\S+$",
                 "errorMessage": "Sample name must be provided and cannot contain spaces",
                 "meta": ["id"]
+            },
+            "method": {
+                "type": "string",
+                "enum": ["rnaseq", "cutandrun", "chipseq", "cutandtag", "atacseq"],
+                "errorMessage": "Method must be one of: rnaseq, cutandrun, chipseq, cutandtag, atacseq",
+                "meta": ["method"]
+            },
+            "target": {
+                "type": "string",
+                "pattern": "^\\S+$",
+                "errorMessage": "Target must be provided an cannot contain spaces",
+                "meta": ["target"]
+            },
+            "condition": {
+                "type": "string",
+                "pattern": "^\\S+$",
+                "errorMessage": "Condition must be provided an cannot contain spaces",
+                "meta": ["condition"]
+            },
+            "group": {
+                "type": "string",
+                "pattern": "^\\S+$",
+                "errorMessage": "Group must be provided an cannot contain spaces",
+                "meta": ["group"]
+            },
+            "replicate": {
+                "type": "integer",
+                "minimum": 0,
+                "errorMessage": "Replicate must be an integer larger than 0.",
+                "meta": ["replicate"]
             },
             "fastq_1": {
                 "type": "string",
@@ -28,6 +58,6 @@
                 "errorMessage": "FastQ file for reads 2 cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'"
             }
         },
-        "required": ["sample", "fastq_1"]
+        "required": ["sample", "method", "target", "condition", "replicate", "fastq_1"]
     }
 }

@@ -1,0 +1,141 @@
+%%metro style: nfcore
+%%metro animate: true
+%%metro diamond_style: straight
+%%metro row_align: content
+%%metro legend: bl
+%%metro font_scale: 1.8
+%%metro grid: qc |0,0,1,1
+%%metro grid: mapping |1,0,1,1
+%%metro grid: bamstats |2,0,2,1
+%%metro grid: deeptools | 2,3,1,1
+%%metro grid: peaks | 2,1,2,1
+%%metro grid: dif | 1,1,1,1
+%%metro grid: final| 0,1,1,1
+%%metro off_track: fasta1, gtf1
+%%metro file: reads_in | FASTQ | Reads
+%%metro file: fasta1 | FASTA | Reference Genome
+%%metro file: gtf1 | GTF | Annotation
+%%metro files: bw | Bigwigs
+%%metro files: graph1 | PDFs | Graphs
+%%metro files: graph2 | PDFs | Graphs
+%%metro files: graph3 | PDFs | Graphs
+%%metro files: html | HTMLs | QC Reports
+%%metro files: final_output | TSVs
+%%metro line: RNA | RNA-seq data| #4CAF50
+%%metro line: PROTDNA | Protein-DNA Interaction data | #2196F3
+%%metro line: ATAC  | ATAC-seq data | #e63946
+%%metro line: rgenome | Reference genome | #f26c19
+%%metro line: rgtf | Reference Annotation | #e719f2
+
+graph LR
+    subgraph qc [Quality Control]
+        trimgalore[TrimGalore]
+        fastqc[FastQC]
+        _merge1
+
+        reads_in --> |RNA,PROTDNA,ATAC| trimgalore
+        reads_in --> |RNA,PROTDNA,ATAC| fastqc
+        fastqc --> |RNA,PROTDNA,ATAC| html 
+    end
+
+    subgraph mapping[Mapping]
+        bwa[BWA Mem3]
+        bowtie[Bowtie2]
+        star[STAR]
+        hisat[HISAT2]
+        _branch1
+
+        _branch1 --> |RNA| star
+        _branch1 --> |RNA| hisat
+        _branch1 --> |PROTDNA, ATAC| bwa
+        _branch1 --> |PROTDNA, ATAC| bowtie
+
+        fasta1 --> |rgenome| star
+        fasta1 --> |rgenome| hisat
+        fasta1 --> |rgenome| bwa
+        fasta1 --> |rgenome| bowtie
+
+        gtf1 --> |rgtf| star
+        gtf1 --> |rgtf| hisat
+    end
+
+    subgraph bamstats[Alignment Quality Control]
+        filter[Read Filter]
+        sort[Sort(Samtools)]
+        index[Index(Samtools)]
+        stats[Alignment Stats (Samtools)]
+        dups[Deduplicate(Picard)]
+        count[Count Reads (Samtools)]
+
+        filter --> |RNA, PROTDNA, ATAC| sort
+        sort --> |RNA, PROTDNA, ATAC| index
+        index --> |RNA,PROTDNA,ATAC| stats
+        stats --> |RNA, PROTDNA, ATAC| dups
+        dups --> |RNA, PROTDNA, ATAC| count
+    end
+
+    subgraph deeptools[Deeptools]
+        %%metro direction: RL
+        bigwig[Create Bigwigs]
+        pfp[Plot Fingerprint]
+        bigwig -->|RNA,PROTDNA,ATAC|bw
+        pfp -->|PROTDNA,ATAC|graph1
+    end
+
+    subgraph peaks[Peak Calling Quantification]
+        %%metro direction: RL
+        seacr[SEACR]
+        macs[MACS3]
+        consensus[PyRanges1]
+        fcount[Quantification (FeatureCounts)]
+
+        seacr --> |PROTDNA,ATAC| consensus
+        macs--> |PROTDNA,ATAC| consensus
+        consensus --> |PROTDNA,ATAC| fcount
+    end
+
+    subgraph dif[Differential Analysis]
+        %%metro direction: RL
+        pydeseq[Pydeseq2]
+        anno[Chipseeker]
+        correct[Correct Format]
+
+        gtf1 --> |rgtf| anno
+        gtf1 --> |rgtf| correct
+        pydeseq --> |PROTDNA,ATAC|anno
+        anno --> |PROTDNA,ATAC|correct
+        pydeseq -->|RNA|correct
+        pydeseq --> |RNA,PROTDNA,ATAC| graph2
+        anno --> |PROTDNA,ATAC| graph3
+    end
+
+    subgraph final[Final Output]
+        %%metro direction: RL
+        merge[Merge different files]
+
+        merge --> |RNA,PROTDNA,ATAC|final_output
+    end
+
+    %%Branches between sections
+
+    trimgalore --> |RNA| _branch1
+    trimgalore --> |PROTDNA| _branch1
+    trimgalore --> |ATAC| _branch1
+
+    star --> |RNA| filter
+    hisat --> |RNA| filter
+    bwa --> |PROTDNA,ATAC| filter
+    bowtie --> |PROTDNA, ATAC| filter
+
+    count --> |RNA,PROTDNA,ATAC| bigwig
+    count --> |PROTDNA,ATAC| pfp
+    count -->|RNA| fcount
+    count -->|PROTDNA,ATAC| seacr
+    count -->|PROTDNA,ATAC| macs
+
+    gtf1 --> |rgtf| fcount
+    fcount --> |RNA,PROTDNA,ATAC| pydeseq
+    correct --> |RNA,PROTDNA,ATAC| merge
+
+
+

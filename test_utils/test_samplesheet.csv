@@ -1,0 +1,13 @@
+sample,method,target,condition,replicate,fastq_1,fastq_2
+ENCK4me1COQ1,cutandrun,K4me1,D0,1,test_utils/test_data/ENCSR000COQ1_1.fastq.gz,test_utils/test_data/ENCSR000COQ1_2.fastq.gz
+ENCK4me1COQ2,cutandrun,K4me1,D0,2,test_utils/test_data/ENCSR000COQ2_1.fastq.gz,test_utils/test_data/ENCSR000COQ2_2.fastq.gz
+ENCK4me1COR1,cutandrun,K4me1,D2,1,test_utils/test_data/ENCSR000COR1_1.fastq.gz,test_utils/test_data/ENCSR000COR1_2.fastq.gz
+ENCK4me1COR2,cutandrun,K4me1,D2,2,test_utils/test_data/ENCSR000COR2_1.fastq.gz,test_utils/test_data/ENCSR000COR2_2.fastq.gz
+ENCKRNACOQ1,rnaseq,RNA,D0,1,test_utils/test_data/ENCSR000COQ1_1.fastq.gz,test_utils/test_data/ENCSR000COQ1_2.fastq.gz
+ENCKRNACOQ2,rnaseq,RNA,D0,2,test_utils/test_data/ENCSR000COQ2_1.fastq.gz,test_utils/test_data/ENCSR000COQ2_2.fastq.gz
+ENCKRNACOR1,rnaseq,RNA,D2,1,test_utils/test_data/ENCSR000COR1_1.fastq.gz,test_utils/test_data/ENCSR000COR1_2.fastq.gz
+ENCKRNACOR2,rnaseq,RNA,D2,2,test_utils/test_data/ENCSR000COR2_1.fastq.gz,test_utils/test_data/ENCSR000COR2_2.fastq.gz
+ENCDNACOQ1,atacseq,DNA,D0,1,test_utils/test_data/ENCSR000COQ1_1.fastq.gz,test_utils/test_data/ENCSR000COQ1_2.fastq.gz
+ENCDNACOQ2,atacseq,DNA,D0,2,test_utils/test_data/ENCSR000COQ2_1.fastq.gz,test_utils/test_data/ENCSR000COQ2_2.fastq.gz
+ENCDNACOR1,atacseq,DNA,D2,1,test_utils/test_data/ENCSR000COR1_1.fastq.gz,test_utils/test_data/ENCSR000COR1_2.fastq.gz
+ENCDNACOR2,atacseq,DNA,D2,2,test_utils/test_data/ENCSR000COR2_1.fastq.gz,test_utils/test_data/ENCSR000COR2_2.fastq.gz

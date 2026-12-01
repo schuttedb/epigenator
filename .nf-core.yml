@@ -6,9 +6,6 @@ lint:
   files_unchanged:
     - LICENSE
     - CODE_OF_CONDUCT.md
-    - assets/nf-core-epigenator_logo_light.png
-    - docs/images/nf-core-epigenator_logo_light.png
-    - docs/images/nf-core-epigenator_logo_dark.png
     - .github/ISSUE_TEMPLATE/bug_report.yml
     - .github/PULL_REQUEST_TEMPLATE.md
     - assets/email_template.txt
@@ -21,18 +18,21 @@ lint:
   files_exist:
     - LICENSE
     - CODE_OF_CONDUCT.md
-    - assets/nf-core-epigenator_logo_light.png
-    - docs/images/nf-core-epigenator_logo_light.png
-    - docs/images/nf-core-epigenator_logo_dark.png
     - .github/ISSUE_TEMPLATE/config.yml
     - .github/workflows/awstest.yml
     - .github/workflows/awsfulltest.yml
+    - assets/nf-core-epigenator_logo_light.png
+    - conf/test_full.config
+    - docs/images/nf-core-epigenator_logo_light.png
+    - docs/images/nf-core-epigenator_logo_dark.png
+    - docs/README.md
+    - docs/usage.md
 
 template:
   org: nf-core
   name: EpiGenator
   description: An all-in-one pipelien for analysing epigenomic data (specifically
-    transcriptomic data and protein-DNA interaction data) and merging the results
+    transcriptomic data, genome accesibility data and protein-DNA interaction data) and merging the results
     into a single output.
   author: Danie Schutte
   version: 1.0.0dev

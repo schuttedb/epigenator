@@ -1,16 +1,59 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/nf-core/epigenator/master/nextflow_schema.json",
-    "title": "nf-core/epigenator pipeline parameters",
-    "description": "An all-in-one pipelien for analysing epigenomic data (specifically transcriptomic data and protein-DNA interaction data) and merging the results into a single output.",
+    "$id": "https://raw.githubusercontent.com/schuttedb/epigenator/master/nextflow_schema.json",
+    "title": "EpiGenator pipeline parameters",
+    "description": "An all-in-one pipeline for analysing epigenomic data (specifically transcriptomic data and protein-DNA interaction data) and merging the results into a single output.",
     "type": "object",
     "$defs": {
+        "global_parameters": {
+            "title": "Global parameters",
+            "type": "object",
+            "description": "Parameters for global control of the pipeline",
+            "default": "",
+            "fa_icon": "fas fa-globe-africa",
+            "properties": {
+                "run_protdna": {
+                    "type": "boolean",
+                    "description": "Perform Protein DNA Interaction analysis.",
+                    "help_text": "Perform Protein-DNA Interaction analysis. Must be True if data was generated through 'CUT&RUN', 'CUT&TAG' or 'ChIP-seq'. Default: True",
+                    "default": true,
+                    "fa_icon": "fas fa-running"
+                },
+                "run_rnaseq": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-running",
+                    "description": "Peform RNA-seq analysis.",
+                    "help_text": "Perform RNA-seq analysis. Must be True if data was generated through RNA-seq. Default: True",
+                    "default": true
+                },
+                "run_atacseq": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-running",
+                    "description": "Peform ATAC-seq analysis.",
+                    "help_text": "Perform ATAC-seq analysis. Must be True if data was generated through ATAC-seq. Default: True",
+                    "default": true
+                },
+                "maximum_memory": {
+                    "type": "integer",
+                    "description": "The maximum amount of memory available in GB.",
+                    "minimum": 0,
+                    "fa_icon": "fas fa-sign-in-alt",
+                    "help_text": "Indicates the maximum amount of memory available on the computer. The pipeline will try to complete all jobs without using more than this amount of memory. If the pipeline is unable to complete a task with only this amount of memory, the pipeline will fail."
+                },
+                "maximum_cpus": {
+                    "type": "integer",
+                    "fa_icon": "fas fa-sign-in-alt",
+                    "description": "The maximum number of CPUS available.",
+                    "help_text": "Indicates the maximum number of cpus available on the computer. The pipeline will try to complete all tasks using at most this number of cpus. if the pipeline is unable to successfully complete a task with only this number of cpus, it will fail."
+                }
+            }
+        },
         "input_output_options": {
             "title": "Input/output options",
             "type": "object",
             "fa_icon": "fas fa-terminal",
             "description": "Define where the pipeline should find input data and save output data.",
-            "required": ["input", "outdir"],
+            "required": ["outdir"],
             "properties": {
                 "input": {
                     "type": "string",
@@ -20,7 +63,7 @@
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.csv$",
                     "description": "Path to comma-separated file containing information about the samples in the experiment.",
-                    "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.",
+                    "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with at least 6 columns, and a header row. Required if the pipeline will be run with raw fastq files. Not required if processed data are provided later in the pipeline.",
                     "fa_icon": "fas fa-file-csv"
                 },
                 "outdir": {
@@ -28,6 +71,36 @@
                     "format": "directory-path",
                     "description": "The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure.",
                     "fa_icon": "fas fa-folder-open"
+                },
+                "bam_samplesheet": {
+                    "type": "string",
+                    "description": "Sample sheet containing bam files",
+                    "help_text": "Sample sheet containing bam files with aligned reads. If provided, Quality control will be skipped automatically.",
+                    "pattern": "^\\S+\\.csv$",
+                    "format": "file-path",
+                    "mimetype": "text/csv",
+                    "schema": "/assets/bam_schema.json",
+                    "fa_icon": "fas fa-file-csv"
+                },
+                "count_samplesheet": {
+                    "type": "string",
+                    "description": "Sample sheet containing quantification data",
+                    "help_text": "Path to sample sheet containing files with quantification data. Files are .featureCounts.tsv files obtained from featureCounts. If provided, alignment, peak calling and quantification will not be performed.",
+                    "pattern": "^\\S+\\.csv",
+                    "format": "file-path",
+                    "mimetype": "text/csv",
+                    "schema": "/assets/count_schema.json",
+                    "fa_icon": "fas fa-file-csv"
+                },
+                "analysed_samplesheet": {
+                    "type": "string",
+                    "description": "Sample sheet containing analysed data",
+                    "help_text": "Path to sample sheet containing files with analyzed data that should be merged according to comparison into single files.",
+                    "pattern": "^\\S+\\.csv",
+                    "format": "file-path",
+                    "mimetype": "text/csv",
+                    "schema": "/assets/analysed_schema.json",
+                    "fa_icon": "fas fa-file-csv"
                 },
                 "email": {
                     "type": "string",
@@ -55,6 +128,12 @@
                     "fa_icon": "fas fa-book",
                     "help_text": "If using a reference genome configured in the pipeline using iGenomes, use this parameter to give the ID for the reference. This is then used to build the full paths for all required reference genome files e.g. `--genome GRCh38`. \n\nSee the [nf-core website docs](https://nf-co.re/usage/reference_genomes) for more details."
                 },
+                "spike_in_genome": {
+                    "type": "string",
+                    "fa_icon": "fas fa-book",
+                    "help_text": "If using a spike-in genome configured in the pipeline using iGenomes, use this parameter to give the ID for the reference. This is then used to build the full paths for all required spike-in genome files e.g. `--genome R64-1-1`. \n\nSee the [nf-core website docs](https://nf-co.re/usage/reference_genomes) for more details.",
+                    "description": "Name of iGenomes spike-in."
+                },
                 "fasta": {
                     "type": "string",
                     "format": "file-path",
@@ -65,6 +144,66 @@
                     "help_text": "This parameter is *mandatory* if `--genome` is not specified. If you don't have a BWA index available this will be generated for you automatically. Combine with `--save_reference` to save BWA index for future runs.",
                     "fa_icon": "far fa-file-code"
                 },
+                "gtf": {
+                    "type": "string",
+                    "description": "Path to GTF annotation file.",
+                    "help_text": "This parameter is *mandatory* if `--genome` is not specified.",
+                    "pattern": "^\\S+\\.gtf(\\.gz)?$",
+                    "format": "file-path",
+                    "mimetype": "text/plain",
+                    "fa_icon": "far fa-file-code"
+                },
+                "blacklist": {
+                    "type": "string",
+                    "description": "Path to Blacklist file.",
+                    "pattern": "^\\S+\\.bed(\\.gz)?$",
+                    "format": "file-path",
+                    "mimetype": "text/plain",
+                    "help_text": "The path to the blacklist file is optional. Only provide path to blacklist file if blacklist filtering should be performed.",
+                    "fa_icon": "far fa-file-code"
+                },
+                "spike_in_fasta": {
+                    "type": "string",
+                    "fa_icon": "far fa-file-code",
+                    "description": "Path to Spike-in FASTA genome file.",
+                    "help_text": "This parameter is *mandatory* if `--spike_in`, `--spike_in_protdna` or `--spike_in_rnaseq` is true.",
+                    "pattern": "^\\S+\\.fn?a(sta)?(\\.gz)?$",
+                    "format": "file-path",
+                    "mimetype": "text/plain"
+                },
+                "spike_in_gtf": {
+                    "type": "string",
+                    "description": "Path to Spike-in GTF annotation file.",
+                    "help_text": "This parameter is *mandatory* if `--spike_in` or `--spike_in_rnaseq` is true.",
+                    "pattern": "^\\S+\\.gtf(\\.gz)?$",
+                    "format": "file-path",
+                    "mimetype": "text/csv",
+                    "fa_icon": "far fa-file-code"
+                },
+                "spike_in_all": {
+                    "type": "boolean",
+                    "description": "Whether to perform spike-in normalisation for all pipelines or not.",
+                    "help_text": "Indicate whether to perform normalisation for all pipelines (Protein-DNA Interaction & RNA-seq) using spike-in data or not. Only set to true when spike-in normalisation for all pipelines are required. Else set `--spike_in_protdna` or `spike_in_rnaseq` to true. ",
+                    "fa_icon": "fas fa-syringe"
+                },
+                "spike_in_protdna": {
+                    "type": "boolean",
+                    "description": "Whether to perform spike-in normalisation for Protein-DNA Interaction pipeline.",
+                    "help_text": "Indicate whether to perform normalisation for the Protein-DNA Interaction pipeline using spike-in data.",
+                    "fa_icon": "fas fa-syringe"
+                },
+                "spike_in_rnaseq": {
+                    "type": "boolean",
+                    "help_text": "Indicate whether to perform normalisation for the RNA-seq pipeline using spike-in data",
+                    "fa_icon": "fas fa-syringe",
+                    "description": "Whether to perform spike-in normalisation for RNA-seq pipeline."
+                },
+                "spike_in_atacseq": {
+                    "type": "boolean",
+                    "help_text": "Indicate whether to perform normalisation for the ATAC-seq pipeline using spike-in data",
+                    "fa_icon": "fas fa-syringe",
+                    "description": "Whether to perform spike-in normalisation for ATAC-seq pipeline."
+                },
                 "igenomes_ignore": {
                     "type": "boolean",
                     "description": "Do not load the iGenomes reference config.",
@@ -74,10 +213,483 @@
                 },
                 "igenomes_base": {
                     "type": "string",
-                    "description": "The base path to the igenomes reference files",
+                    "description": "The base path to the igenomes reference files.",
                     "fa_icon": "fas fa-ban",
                     "hidden": true,
                     "default": "s3://ngi-igenomes/igenomes/"
+                }
+            }
+        },
+        "quality_control_options": {
+            "title": "Quality control options",
+            "type": "object",
+            "description": "Parameters for performing quality control",
+            "default": "",
+            "fa_icon": "far fa-check-circle",
+            "properties": {
+                "skip_fastqc": {
+                    "type": "boolean",
+                    "description": "Whether to perform FastQC.",
+                    "help_text": "If true, the pipeline does not perform FastQC. Default: False",
+                    "fa_icon": "fas fa-forward"
+                },
+                "skip_trimming": {
+                    "type": "boolean",
+                    "help_text": "If true, does not perform read trimming. Default: False",
+                    "fa_icon": "fas fa-forward",
+                    "description": "Whether to perform read trimming."
+                },
+                "mark_dups": {
+                    "type": "boolean",
+                    "description": "Whether to mark duplicates.",
+                    "help_text": "Indicate whether duplicates should be marked using Picard MarkDuplicates. Default: True",
+                    "default": true,
+                    "fa_icon": "far fa-clone"
+                },
+                "delete_dups": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-clone",
+                    "description": "Whether to delete duplicates.",
+                    "help_text": "Indicate whether marked duplicates should be removed from the bam files. Default: False"
+                },
+                "deeptools_stats": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-chart-line",
+                    "default": true,
+                    "description": "Whether to calculate bam statistics.",
+                    "help_text": "Indicate whether to calculate statistics of bam files using Deeptools. Default: True"
+                },
+                "clip_r1": {
+                    "type": "integer",
+                    "help_text": "Instructs Trim Galore to remove n bp from the 5' end of read 1 (or single-end reads). If not indicated, parameter is ignored.",
+                    "minimum": 0,
+                    "description": "Trim n bp from the 5' end of read 1.",
+                    "fa_icon": "fas fa-cut"
+                },
+                "clip_r2": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Trim n bp from the 5' end of read 2.",
+                    "fa_icon": "fas fa-cut",
+                    "help_text": "Instructs Trim Galore to remove n bp from the 5' end of read 2 (paired-end reads only). If not indicated, parameter is ignored."
+                },
+                "three_prime_clip_r1": {
+                    "type": "integer",
+                    "fa_icon": "fas fa-cut",
+                    "description": "Trim n bp from the 3' end of read 1.",
+                    "minimum": 0,
+                    "help_text": "Instructs Trim Galore to remove n bp from the 3' end of read 1 AFTER adapter/quality trimming has been performed. If not indicated, parameter is ignored."
+                },
+                "three_prime_clip_r2": {
+                    "type": "integer",
+                    "fa_icon": "fas fa-cut",
+                    "description": "Trim n bp from the 3' end of read 2.",
+                    "help_text": "Instructs Trim Galore to remove n bp form the 3' end of read 2 AFTER adapter/quality trimming has been performed. If not indicated, parameter is ignored."
+                },
+                "adapter": {
+                    "type": "string",
+                    "description": "Adapter type used for sequencing.",
+                    "help_text": "Adapter type used for sequencing. Available options: 'illumina', 'nextera', 'small_rna', 'stranded_illumina' & 'bgiseq'. If no adapter type is indicated, the type will be auto-detected by Trim Galore. Default: null",
+                    "fa_icon": "fas fa-font"
+                },
+                "cutoff": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Phred cutoff score.",
+                    "help_text": "The phred cutoff score used to filter out bases with low quality scores. Default: 20",
+                    "default": 20,
+                    "fa_icon": "fas fa-sliders-h"
+                },
+                "nextseq": {
+                    "type": "boolean",
+                    "description": "Whether to treat trailing Gs as low-quality before applying the Phred cutoff.",
+                    "help_text": "If true, trailing Gs will be treated as low quality and removed before applying the phred cutoff score. Default: False",
+                    "fa_icon": "far fa-hand-point-right"
+                }
+            }
+        },
+        "alignment_options": {
+            "title": "Alignment options",
+            "type": "object",
+            "description": "Parameters for performing alignment",
+            "default": "",
+            "fa_icon": "fas fa-indent",
+            "help_text": "",
+            "properties": {
+                "protdna_aligner": {
+                    "type": "string",
+                    "description": "Which aligner to use for Protein-DNA Interaction data.",
+                    "help_text": "Indicate which aligner to use for Protein-DNA Interaction data. Available options: 'bwa' and 'bowtie'. Default: 'bwa'.",
+                    "enum": ["bwa", "bowtie"],
+                    "default": "bwa",
+                    "fa_icon": "fas fa-tools"
+                },
+                "rnaseq_aligner": {
+                    "type": "string",
+                    "description": "Which aligner to use for RNA-seq.",
+                    "help_text": "Indicate which aligner to use for RNA-seq. Available options: 'star' and 'hisat'. If memory is limited, 'hisat' is recommended. Default: 'star'.",
+                    "enum": ["star", "hisat"],
+                    "default": "star",
+                    "fa_icon": "fas fa-tools"
+                },
+                "atacseq_aligner": {
+                    "type": "string",
+                    "description": "Which aligner to use for ATAC-seq.",
+                    "help_text": "Indicate which aligner to use for ATAC-seq. Available options: 'bwa' and 'bowtie'. Default: 'bwa'.",
+                    "enum": ["bwa", "bowtie"],
+                    "default": "bwa",
+                    "fa_icon": "fas fa-tools"
+                },
+                "bowtie_alignment_type": {
+                    "type": "string",
+                    "description": "Indicates whether Bowtie must perform local or global alignment.",
+                    "help_text": "Indicates whether Bowtie must perform local or global alignment. Available options: 'end-to-end' & 'local'. Default: 'end-to-end'.",
+                    "enum": ["end-to-end", "local"],
+                    "fa_icon": "fas fa-globe-africa",
+                    "default": "end-to-end"
+                },
+                "bowtie_sensitivity": {
+                    "type": "string",
+                    "description": "Indicates the sensitivity of the alignment by Bowtie.",
+                    "help_text": "Indicates the sensitivity of the alignment by Bowtie. The higher the sensitivity, the slower the alignment and vice versa. Available options: 'very-fast', 'fast', 'sensitive' & 'very-sensitive'. Default: 'sensitive'.",
+                    "default": "sensitive",
+                    "enum": ["very-fast", "fast", "sensitive", "very-sensitive"],
+                    "fa_icon": "fas fa-bullseye"
+                }
+            }
+        },
+        "bigwig_options": {
+            "title": "Bigwig options",
+            "type": "object",
+            "description": "Parameters for creating bigwig files",
+            "default": "",
+            "properties": {
+                "bigwigs": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-file-contract",
+                    "default": true,
+                    "description": "Whether to create bigwig files.",
+                    "help_text": "Indicate whether bigwig files should be created with Deeptools. Default: True"
+                },
+                "bin_size": {
+                    "type": "integer",
+                    "description": "Bin sizes for the output of the bigwig/bedgraph file.",
+                    "help_text": "Size of the bins, in bases, for the output of the bigwig/bedgraph file. (Default: 20)",
+                    "default": 20,
+                    "minimum": 1,
+                    "fa_icon": "fas fa-box-open"
+                },
+                "deeptools_normalise": {
+                    "type": "string",
+                    "help_text": "Method employed by deeptools to normalize the number of reads per bin. Available options: 'RPKM', 'CPM', 'BPM' & 'RPGC'\n- RPKM = Reads Per Kilobase per Million mapped reads; \n- CPM = Counts Per Million mapped reads, same as CPM in RNA-seq; \n- BPM = Bins Per Million mapped reads, same as TPM in RNA-seq; \n- RPGC = reads per genomic content (1x normalization); \n\nCalculation:\n-RPKM (per bin) = number of reads per bin / (number of mapped reads (in millions) * bin length (kb)). \n-CPM (per bin) = number of reads per bin / number of mapped reads (in millions). \n-BPM (per bin) = number of reads per bin / sum of all reads per bin (in millions). \n-RPGC (per bin) = number of reads per bin / scaling factor for 1x average coverage.\n\nDefault: 'BPM'",
+                    "description": "Method used for normalisation by deeptools.",
+                    "default": "BPM",
+                    "enum": ["RPKM", "CPM", "BPM", "RPGC"],
+                    "fa_icon": "fas fa-wave-square"
+                },
+                "smooth_length": {
+                    "type": "integer",
+                    "help_text": "The smooth length defines a window, larger than the binSize, to average the number of reads. For example, if the \u2013binSize is set to 20 and the \u2013smoothLength is set to 60, then, for each bin, the average of the bin and its left and right neighbors is considered. Any value smaller than \u2013binSize will be ignored and no smoothing will be applied. Default: 60",
+                    "default": 60,
+                    "minimum": 1,
+                    "description": "Window used to average the number of reads.",
+                    "fa_icon": "fas fa-ruler-horizontal"
+                },
+                "fragment_size": {
+                    "type": "integer",
+                    "help_text": "This parameter allows the extension of reads to fragment size. If set, each read is extended, without exception. Single-end: Requires a user specified value for the final fragment length. Reads that already exceed this fragment length will not be extended. Paired-end: Reads with mates are always extended to match the fragment size defined by the two read mates. Unmated reads, mate reads that map too far apart (>4x fragment length) or even map to different chromosomes are treated like single-end reads. The input of a fragment length value is optional. If no value is specified, it is estimated from the data (mean of the fragment size of all mate reads). Default: 150",
+                    "default": 150,
+                    "description": "Extend reads to fragment size.",
+                    "minimum": 1,
+                    "fa_icon": "fas fa-arrows-alt-h"
+                },
+                "center_reads": {
+                    "type": "boolean",
+                    "help_text": "By adding this option, reads are centered with respect to the fragment length. For paired-end data, the read is centered at the fragment length defined by the two ends of the fragment. For single-end data, the given fragment length is used. This option is useful to get a sharper signal around enriched regions. Default: True",
+                    "description": "Indicate whether to center reads.",
+                    "default": true,
+                    "fa_icon": "fas fa-align-center"
+                }
+            },
+            "fa_icon": "fas fa-toolbox"
+        },
+        "peak_calling_options": {
+            "title": "Peak calling options",
+            "type": "object",
+            "description": "Define parameters for performing peak calling",
+            "default": "",
+            "fa_icon": "fab fa-strava",
+            "properties": {
+                "protdna_controls_included": {
+                    "type": "boolean",
+                    "description": "Whether controls were included for Protein-DNA Interaction data to call peaks against.",
+                    "help_text": "Indicates whether controls have been included in the sample sheet for Protein-DNA Interaction data to call peaks against. Recommended to be 'true'. Default: 'false'",
+                    "fa_icon": "fas fa-balance-scale"
+                },
+                "atacseq_controls_included": {
+                    "type": "boolean",
+                    "help_text": "Indicates whether controls have been included in the sample sheet for ATAC-seq data to call peaks against. Default: 'false'",
+                    "description": "Whether controls were included for ATAC-seq data to call peaks against.",
+                    "fa_icon": "fas fa-balance-scale"
+                },
+                "protdna_peakcaller": {
+                    "type": "string",
+                    "fa_icon": "fab fa-think-peaks",
+                    "help_text": "Indicates whether to use SEACR, MACS or both for Protein-DNA Interaction data peak calling. If parameter is not set, CUT&RUN peaks will be called with SEACR, while CUT&TAG peaks will be called with MACS3.",
+                    "description": "Whether to use SEACR or MACS for Protein-DNA Interaction peak calling.",
+                    "enum": ["seacr", "macs", "both"]
+                },
+                "atacseq_peakcaller": {
+                    "type": "string",
+                    "fa_icon": "fab fa-think-peaks",
+                    "help_text": "Indicates whether to use SEACR, MACS or both for ATAC-seq peak calling. If parameter is not set, peaks will be called with MACS3.",
+                    "description": "Whether to use SEACR or MACS for ATAC-seq peak calling.",
+                    "enum": ["seacr", "macs", "both"]
+                },
+                "effective_gsize": {
+                    "type": "string",
+                    "fa_icon": "fas fa-greater-than-equal",
+                    "description": "Effective genome size.",
+                    "help_text": "The effective genome size is the number of uniquely mappable positions in the reference genome for reads of a specific length. It can be indicated as 1.0e+9 or 1000000000 or shortcuts which include : 'hs' for humans (2913022398), 'mm' for mouse (2652783500), 'ce' for C. elegans (100286401) and 'dm' for fruitfly (142573017). If this parameter is not provided, the effective genome size will be calculated using the reference genome and `--kmer_size`.\n\nThis paramter is only required if peak calling will be performed with MACS."
+                },
+                "kmer_size": {
+                    "type": "integer",
+                    "fa_icon": "fas fa-greater-than-equal",
+                    "description": "Size of kmer that should be used when calculating effective genome size.",
+                    "help_text": "If `--effective_gsize` not provided, this parameter will be used to calculate the effective genome size using the reference genome. Kmer size must correspond to average read length (in bp). This parameter is only necessary if peak calling will be performed with MACS. Default: 100.",
+                    "default": 100,
+                    "minimum": 10
+                },
+                "peak_type": {
+                    "type": "string",
+                    "description": "Indicate whether peaks are broad/narrow.",
+                    "help_text": "This parameter is only required if peak calling will be performed with MACS. Indicates whether MACS should identify broad or narrow peaks. Narrow peaks are recommended for Transcription Factors, while Broad peaks are recommended for Histone modifications. Default: 'narrow'",
+                    "default": "narrow",
+                    "enum": ["narrow", "broad"],
+                    "fa_icon": "fas fa-arrows-alt-h"
+                },
+                "peak_sensitivity": {
+                    "type": "string",
+                    "description": "How strict the filtering should be when identifying peaks.",
+                    "help_text": "This parameter is only required if peak calling is performed with SEACR. It indicates how strictly SEACR filter called peaks to identify significant peaks. Can be either 'stringent' or 'relaxed'. Default: 'relaxed'",
+                    "default": "relaxed",
+                    "enum": ["relaxed", "stringent"],
+                    "fa_icon": "fas fa-arrows-alt-v"
+                },
+                "seacr_threshold": {
+                    "type": "number",
+                    "default": 0.01,
+                    "description": "Cut-off threshold for Seacr.",
+                    "help_text": "Cut-off threshold used by Seacr to call peaks if no control bedgraphs were provide. Default: 0.01",
+                    "minimum": 0,
+                    "fa_icon": "fas fa-sliders-h"
+                }
+            }
+        },
+        "consensus_peak_options": {
+            "title": "Consensus peak options",
+            "type": "object",
+            "description": "Define parameters for creating consensus peak files",
+            "default": "",
+            "fa_icon": "fas fa-object-group",
+            "help_text": "",
+            "properties": {
+                "distance": {
+                    "type": "integer",
+                    "description": "The distance (in bp) that may separate two peaks while still considering the peaks as overlapping.",
+                    "help_text": "The number of base pairs that may separate two peaks, while the peaks are still considered to be overlapping and thus merged into a single consensus peak. The number may be negative. Default: 0.",
+                    "default": 0,
+                    "fa_icon": "fas fa-people-arrows"
+                },
+                "protdna_consensus_peaks": {
+                    "type": "string",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to already existing peak file for Protein-DNA Interaction data in the 'saf' or 'gtf' format. If this parameter is set, peak calling and creation of consensus peak files will not take place.  ",
+                    "description": "Path to existing consensus peak file for Protein-DNA Interaction data.",
+                    "pattern": "^\\S+\\.(gtf|saf)(\\.gz)?$",
+                    "format": "file-path",
+                    "mimetype": "text"
+                },
+                "atacseq_consensus_peaks": {
+                    "type": "string",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to already existing peak file for ATAC-seq data in the 'saf' or 'gtf' format. If this parameter is set, peak calling and creation of consensus peak files will not take place.  ",
+                    "description": "Path to existing consensus peak file for ATAC-seq data.",
+                    "pattern": "^\\S+\\.(gtf|saf)(\\.gz)?$",
+                    "format": "file-path",
+                    "mimetype": "text"
+                },
+                "skip_chipseeker": {
+                    "type": "boolean",
+                    "description": "Whether to perform peak annotation using ChIPSeeker.",
+                    "help_text": "Indicates whether to perform peak annotation using ChIPSeeker. Only select 'true' if peaks were annotated during the quantification step with featureCounts.",
+                    "fa_icon": "fas fa-forward"
+                }
+            }
+        },
+        "filtering_and_normalisation_options": {
+            "title": "Filtering and normalisation options",
+            "type": "object",
+            "description": "Define cut-off values and normalisation methods used by respective modules when analysing data",
+            "default": "",
+            "properties": {
+                "mapping_score": {
+                    "type": "integer",
+                    "description": "Minimum mapping score below which reads are filtered out.",
+                    "help_text": "The minimum mapping score at which aligned reads are accepted for further analysis. Any reads with a mapping score below this value are filtered out by SAMtools.",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "default": 30,
+                    "fa_icon": "fas fa-sliders-h"
+                },
+                "protdna_pydeseq2_norm": {
+                    "type": "string",
+                    "description": "Indicate which normalisation method to use for Protein-DNA Interaction data.",
+                    "help_text": "Indicate which normalisation method should be used to normalise Protein-DNA Interaction count data before performing differential analysis with PyDeSEQ2. The available options are: 'spike-in', 'total', 'peaks', 'background' and 'mr'. Default: mr\n\n`spike-in` normalises data using spike-in counts of sample / median spike-in counts.\n`total` normalises data using total library size of sample / median total library size.\n`peaks`  normalises data using peak library size of sample / median of peak library sizes\n`background` normalises data using background library of sample / median of background library size (background = total library size - peak library size)\n`mr` normalises the data using the 'median of ratios method' which is employed by default by PyDeSEQ2.",
+                    "default": "mr",
+                    "enum": ["spike-in", "total", "peaks", "background", "mr"],
+                    "fa_icon": "fas fa-wave-square"
+                },
+                "rnaseq_pydeseq2_norm": {
+                    "type": "string",
+                    "description": "Indicate which normalisation method to use for RNA-seq data.",
+                    "help_text": "Indicate which normalisation method should be used to normalise RNA-seq count data before performing differential analysis with PyDeSEQ2. The available options are: 'spike-in', 'total', 'peaks', 'background' and 'mr'. Default: mr\n\n`spike-in` normalises data using spike-in counts of sample / median spike-in counts.\n`total` normalises data using total library size of sample / median total library size.\n`peaks`  normalises data using peak library size of sample / median of peak library sizes\n`background` normalises data using background library of sample / median of background library size (background = total library size - peak library size)\n`mr` normalises the data using the 'median of ratios method' which is employed by default by PyDeSEQ2.",
+                    "default": "mr",
+                    "enum": ["spike-in", "total", "peaks", "background", "mr"],
+                    "fa_icon": "fas fa-wave-square"
+                },
+                "atacseq_pydeseq2_norm": {
+                    "type": "string",
+                    "description": "Indicate which normalisation method to use for ATAC-seq data.",
+                    "help_text": "Indicate which normalisation method should be used to normalise ATAC-seq count data before performing differential analysis with PyDeSEQ2. The available options are: 'spike-in', 'total', 'peaks', 'background' and 'mr'. Default: mr\n\n`spike-in` normalises data using spike-in counts of sample / median spike-in counts.\n`total` normalises data using total library size of sample / median total library size.\n`peaks`  normalises data using peak library size of sample / median of peak library sizes\n`background` normalises data using background library of sample / median of background library size (background = total library size - peak library size)\n`mr` normalises the data using the 'median of ratios method' which is employed by default by PyDeSEQ2.",
+                    "default": "mr",
+                    "enum": ["spike-in", "total", "peaks", "background", "mr"],
+                    "fa_icon": "fas fa-wave-square"
+                },
+                "alpha": {
+                    "type": "number",
+                    "default": 0.05,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "The cut-off significance values.",
+                    "help_text": "The alpha value below which peaks are said to differ significantly. Default: 0.05",
+                    "fa_icon": "fas fa-sliders-h"
+                }
+            },
+            "fa_icon": "fas fa-filter"
+        },
+        "graph_options": {
+            "title": "Graph options",
+            "type": "object",
+            "description": "Indicate which tools should generate graphs",
+            "default": "",
+            "fa_icon": "far fa-chart-bar",
+            "properties": {
+                "pydeseq2_graphs": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-chart-pie",
+                    "description": "Indicate whether pydeseq2 should generate graphs.",
+                    "help_text": "Indicate whether pydeseq2 should generate graphs. Set to false to lower memory requirements. Default: True",
+                    "default": true
+                },
+                "chipseeker_graphs": {
+                    "type": "boolean",
+                    "description": "Indicate whether ChIPSeeker should generate graphs.",
+                    "help_text": "Indicate whether ChIPSeeker should generate graphs. Default: True",
+                    "fa_icon": "fas fa-chart-pie",
+                    "default": true
+                },
+                "seaborn_style": {
+                    "type": "string",
+                    "default": "white",
+                    "enum": ["white", "dark", "whitegrid", "darkgrid", "ticks"],
+                    "description": "The style used by seaborn to generate graphs.",
+                    "help_text": "Indicate the style Seaborn should use when generating the graphs for PyDeSeq2. Available options are: 'white', 'dark', 'whitegrid', 'darkgrid' and 'ticks'. For more information, see Seaborn documentation. Default: white",
+                    "fa_icon": "fab fa-redhat"
+                },
+                "seaborn_context": {
+                    "type": "string",
+                    "default": "notebook",
+                    "enum": ["notebook", "talk", "paper", "poster"],
+                    "description": "The context in which the graphs generated by Seaborn will be used.",
+                    "help_text": "Indicates the context in which the graphs generated by Seaborn for PyDeSeq2 will be used. Available options are 'paper', 'notebook', 'talk', 'poster'. For more information, see Seaborn documentation. Default: notebook",
+                    "fa_icon": "fab fa-redhat"
+                },
+                "graph_height": {
+                    "type": "integer",
+                    "description": "Height of graphs generated during differential analysis.",
+                    "help_text": "Indicates the height of the graphs generated during differential analysis. Default: 21",
+                    "fa_icon": "fas fa-text-height",
+                    "default": 21,
+                    "minimum": 1
+                },
+                "graph_width": {
+                    "type": "integer",
+                    "description": "Width of the graphs generated during differential analysis.",
+                    "help_text": "Indicates the widths of graphs generated during differential analysis. Default: 21",
+                    "minimum": 1,
+                    "default": 21,
+                    "fa_icon": "fas fa-text-width"
+                },
+                "measuring_unit": {
+                    "type": "string",
+                    "description": "Unit for measuring graph dimensions.",
+                    "default": "cm",
+                    "enum": ["cm", "in", "px"],
+                    "help_text": "Indicates the unit that should be used when using `graph_height` and `graph_width` to scale graphs. Available options: 'cm', 'in' & 'px'. Default: 'cm'",
+                    "fa_icon": "fas fa-ruler"
+                },
+                "graph_format": {
+                    "type": "string",
+                    "description": "File format for saving graphs.",
+                    "help_text": "Indicates the file format that should be used when saving generated graphs. Available options: 'pdf', 'png' & 'svg'. Default: pdf",
+                    "fa_icon": "fas fa-file-image",
+                    "default": "pdf",
+                    "enum": ["pdf", "png", "svg"]
+                }
+            }
+        },
+        "early_exit_options": {
+            "title": "Early exit options",
+            "type": "object",
+            "description": "",
+            "default": "",
+            "fa_icon": "fas fa-sign-out-alt",
+            "properties": {
+                "exit_after_fastqc": {
+                    "type": "boolean",
+                    "description": "Run pipeline up to fastqc and exit.",
+                    "fa_icon": "fas fa-hand-paper"
+                },
+                "exit_after_trimming": {
+                    "type": "boolean",
+                    "description": "Run pipeline up to trimming and exit.",
+                    "fa_icon": "fas fa-hand-paper"
+                },
+                "exit_after_alignment": {
+                    "type": "boolean",
+                    "description": "Run pipeline up to alignment and exit.",
+                    "fa_icon": "fas fa-hand-paper"
+                },
+                "exit_after_bamstats": {
+                    "type": "boolean",
+                    "description": "Run pipeline up to bam statistics generation and exit.",
+                    "fa_icon": "fas fa-hand-paper"
+                },
+                "exit_after_peakcalling": {
+                    "type": "boolean",
+                    "description": "Run pipeline up to peak calling and exit.",
+                    "fa_icon": "fas fa-hand-paper"
+                },
+                "exit_after_quantification": {
+                    "type": "boolean",
+                    "description": "Run pipeline up to read quantification and exit.",
+                    "fa_icon": "fas fa-hand-paper"
+                },
+                "exit_after_pydeseq2": {
+                    "type": "boolean",
+                    "description": "Run pipeline up to pydeseq2 and exit.",
+                    "fa_icon": "fas fa-hand-paper"
                 }
             }
         },
@@ -126,6 +738,55 @@
                     "description": "Institutional config URL link.",
                     "hidden": true,
                     "fa_icon": "fas fa-users-cog"
+                }
+            }
+        },
+        "storage_options": {
+            "title": "Storage options",
+            "type": "object",
+            "description": "Whether to save specified intermediate files or not.",
+            "default": "",
+            "fa_icon": "far fa-bookmark",
+            "properties": {
+                "save_fastqc": {
+                    "type": "boolean",
+                    "description": "Whether to save the fastqc reports or not.",
+                    "fa_icon": "fas fa-bookmark"
+                },
+                "save_trimmed": {
+                    "type": "boolean",
+                    "description": "Whether to save TrimGalore output or not.",
+                    "fa_icon": "fas fa-bookmark"
+                },
+                "save_bam": {
+                    "type": "boolean",
+                    "description": "Whether to save intermediary bam files or not.",
+                    "fa_icon": "fas fa-bookmark"
+                },
+                "save_bedgraph": {
+                    "type": "boolean",
+                    "description": "Whether to save bedgraph files or not.",
+                    "fa_icon": "fas fa-bookmark"
+                },
+                "save_bed": {
+                    "type": "boolean",
+                    "description": "Whether to save peak calling bed files.",
+                    "fa_icon": "fas fa-bookmark"
+                },
+                "save_consensus_peaks": {
+                    "type": "boolean",
+                    "description": "Whether to save the consensus peak files or not.",
+                    "fa_icon": "fas fa-bookmark"
+                },
+                "save_featurecounts": {
+                    "type": "boolean",
+                    "description": "Whether to save featurecounts output or not",
+                    "fa_icon": "fas fa-bookmark"
+                },
+                "save_samplesheets": {
+                    "type": "boolean",
+                    "description": "Whether to save the samplesheets created during run of pipeline.",
+                    "fa_icon": "fas fa-bookmark"
                 }
             }
         },
@@ -188,7 +849,7 @@
                 },
                 "multiqc_logo": {
                     "type": "string",
-                    "description": "Custom logo file to supply to MultiQC. File name must also be set in the MultiQC config file",
+                    "description": "Custom logo file to supply to MultiQC. File name must also be set in the MultiQC config file.",
                     "fa_icon": "fas fa-image",
                     "hidden": true
                 },
@@ -199,7 +860,7 @@
                 },
                 "validate_params": {
                     "type": "boolean",
-                    "description": "Boolean whether to validate parameters against the schema at runtime",
+                    "description": "Boolean whether to validate parameters against the schema at runtime.",
                     "default": true,
                     "fa_icon": "fas fa-check-square",
                     "hidden": true
@@ -207,7 +868,7 @@
                 "pipelines_testdata_base_path": {
                     "type": "string",
                     "fa_icon": "far fa-check-circle",
-                    "description": "Base URL or local path to location of pipeline test dataset files",
+                    "description": "Base URL or local path to location of pipeline test dataset files.",
                     "default": "https://raw.githubusercontent.com/nf-core/test-datasets/",
                     "hidden": true
                 },
@@ -234,16 +895,47 @@
     },
     "allOf": [
         {
+            "$ref": "#/$defs/global_parameters"
+        },
+        {
             "$ref": "#/$defs/input_output_options"
         },
         {
             "$ref": "#/$defs/reference_genome_options"
         },
         {
+            "$ref": "#/$defs/quality_control_options"
+        },
+        {
+            "$ref": "#/$defs/alignment_options"
+        },
+        {
+            "$ref": "#/$defs/bigwig_options"
+        },
+        {
+            "$ref": "#/$defs/peak_calling_options"
+        },
+        {
+            "$ref": "#/$defs/consensus_peak_options"
+        },
+        {
+            "$ref": "#/$defs/filtering_and_normalisation_options"
+        },
+        {
+            "$ref": "#/$defs/graph_options"
+        },
+        {
+            "$ref": "#/$defs/early_exit_options"
+        },
+        {
             "$ref": "#/$defs/institutional_config_options"
+        },
+        {
+            "$ref": "#/$defs/storage_options"
         },
         {
             "$ref": "#/$defs/generic_options"
         }
-    ]
+    ],
+    "properties": {}
 }

@@ -1,0 +1,168 @@
+Oct-01 11:01:14.291 [main] DEBUG nextflow.cli.Launcher - $> nextflow -quiet -log /server_home/danies/EpiGenator/epigenator/.nf-test/tests/39786711c4dd2931ba9ed4eae9c6524d/meta/nextflow.log run /server_home/danies/EpiGenator/epigenator/tests/../main.nf -c /server_home/danies/EpiGenator/epigenator/nextflow.config -c /server_home/danies/EpiGenator/epigenator/tests/nextflow.config -params-file /server_home/danies/EpiGenator/epigenator/.nf-test/tests/39786711c4dd2931ba9ed4eae9c6524d/meta/params.json -ansi-log false -profile docker -with-trace /server_home/danies/EpiGenator/epigenator/.nf-test/tests/39786711c4dd2931ba9ed4eae9c6524d/meta/trace.csv -w /server_home/danies/EpiGenator/epigenator/.nf-test/tests/39786711c4dd2931ba9ed4eae9c6524d/work
+Oct-01 11:01:14.375 [main] INFO  nextflow.cli.CmdRun - N E X T F L O W  ~  version 26.04.4
+Oct-01 11:01:14.404 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/home/danies/.nextflow/plugins; core-plugins: nf-amazon@3.9.2,nf-azure@1.22.6,nf-cloudcache@0.6.0,nf-codecommit@0.5.3,nf-console@1.3.0,nf-google@1.27.3,nf-k8s@1.5.4,nf-seqera@0.21.0,nf-tower@1.28.1,nf-wave@1.21.0
+Oct-01 11:01:14.434 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+Oct-01 11:01:14.436 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+Oct-01 11:01:14.440 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.14.1 in 'deployment' mode
+Oct-01 11:01:14.459 [main] DEBUG nextflow.util.RetryConfig - Missing nextflow session - using default retry config
+Oct-01 11:01:14.622 [main] DEBUG nextflow.plugin.PluginUpdater - Using plugin repository: HttpPluginRepository [registry]; url=https://registry.nextflow.io/api
+Oct-01 11:01:14.630 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+Oct-01 11:01:14.680 [main] DEBUG nextflow.config.ConfigBuilder - Found config base: /server_home/danies/EpiGenator/epigenator/nextflow.config
+Oct-01 11:01:14.687 [main] DEBUG nextflow.config.ConfigBuilder - User config file: /server_home/danies/EpiGenator/epigenator/nextflow.config
+Oct-01 11:01:14.687 [main] DEBUG nextflow.config.ConfigBuilder - User config file: /server_home/danies/EpiGenator/epigenator/tests/nextflow.config
+Oct-01 11:01:14.691 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /server_home/danies/EpiGenator/epigenator/nextflow.config
+Oct-01 11:01:14.691 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /server_home/danies/EpiGenator/epigenator/nextflow.config
+Oct-01 11:01:14.693 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /server_home/danies/EpiGenator/epigenator/tests/nextflow.config
+Oct-01 11:01:14.699 [main] DEBUG nextflow.config.ConfigParserFactory - Using config parser v2
+Oct-01 11:01:14.727 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `docker`
+Oct-01 11:01:16.223 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `docker`
+Oct-01 11:01:16.783 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `docker`
+Oct-01 11:01:16.791 [main] DEBUG nextflow.config.ConfigBuilder - Available config profiles: [debug, conda, mamba, docker, arm64, emulate_amd64, singularity, podman, shifter, charliecloud, apptainer, wave, gpu, test, abims, adcra, alice, alliance_canada, apollo, arcc, aws_tower, awsbatch, azurebatch, bi, bigpurple, bih, binac2, biohpc_gen, biowulf, bluebear, cambridge, cannon, cbe, ccga_dx, ccga_cau, ceci_dragon2, ceci_nic5, cedars, ceres, cfc, cfc_dev, cheaha, computerome, create, crg, crick, cropdiversityhpc, crukmi, csiro_petrichor, czbiohub_aws, daisybio, denbi_qbic, dkfz, dirac, ebc, eddie, ebi_codon, ebi_codon_slurm, einstein, embl_hd, engaging, ethz_euler, eva, eva_grace, fgcz, fred_hutch, fsu_draco, fub_curta, genotoul, genouest, giga, gis, googlebatch, hasta, hazel, hki_genie, hypatia, humantechnopole, icr_alma, ifb_core, imb, imperial, incliva, ipop_up, iris, janelia, jax, jex, unsw_katana, ku_sund_danhead, kaust, kelvin2, ki_luria, leicester, lovelace, lrz_cm4, lugh, m3c, maestro, mahuika, mana, marjorie, marvin, mccleary, mcw_rcc, medair, mjolnir_globe, mpcdf, mpcdf_viper, mssm, munin, naiss, nci_gadi, nu_genomics, nygc, nyu_hpc, oist, palmetto, pasteur, pawsey_setonix, pdc_kth, phoenix, psmn, purdue_bell, purdue_gautschi, purdue_negishi, qmul_apocrita, rki, rosalind, rosalind_uge, roslin, saga_sigma2, sage, sahmri, sanger, ilifu, seadragon, seattlechildrens, seawulf, seg_globe, self_hosted_runner, shu_bmrc, stjude, tes, tigem, tubingen_apg, tufts, tuos_stanage, ucd_sonic, ucl_cscluster, ucl_myriad, uct_hpc, uge, unc_lccc, unc_longleaf, unibe_ibu, unity, uod_hpc, uppmax, utd_juno, uw_hyak_pedslabs, uzh, uzl_omics, vai, verily_workbench, vsc_calcua, vsc_kul_uhasselt, vsc_ugent, wehi, xanadu, york_viking]
+Oct-01 11:01:16.862 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins declared=[nf-schema@2.5.1]
+Oct-01 11:01:16.863 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+Oct-01 11:01:16.865 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[nf-schema@2.5.1]
+Oct-01 11:01:16.868 [main] DEBUG nextflow.plugin.PluginUpdater - Installing plugin nf-schema version: 2.5.1
+Oct-01 11:01:16.877 [main] INFO  org.pf4j.AbstractPluginManager - Plugin 'nf-schema@2.5.1' resolved
+Oct-01 11:01:16.877 [main] INFO  org.pf4j.AbstractPluginManager - Start plugin 'nf-schema@2.5.1'
+Oct-01 11:01:16.885 [main] DEBUG nextflow.plugin.BasePlugin - Plugin started nf-schema@2.5.1
+Oct-01 11:01:16.891 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /home/danies/.nextflow/secrets/store.json
+Oct-01 11:01:16.894 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@455da438] - activable => nextflow.secret.LocalSecretsProvider@455da438
+Oct-01 11:01:16.909 [main] INFO  nextflow.cli.CmdRun - Launching `/server_home/danies/EpiGenator/epigenator/tests/../main.nf` [nice_nobel] - revision: 0693fcb223
+Oct-01 11:01:16.911 [main] ERROR org.pf4j.AbstractExtensionFinder - Different class loaders: 'org.pf4j.PluginClassLoader@53dba9cd' (E) and 'jdk.internal.loader.ClassLoaders$AppClassLoader@5bc2b487' (EP)
+Oct-01 11:01:16.942 [main] WARN  nextflow.config.ConfigValidator - Unrecognized config option 'validation.defaultIgnoreParams'
+Oct-01 11:01:16.942 [main] WARN  nextflow.config.ConfigValidator - Unrecognized config option 'validation.monochromeLogs'
+Oct-01 11:01:16.990 [main] DEBUG nextflow.Session - Session UUID: 61596b62-50d8-4be3-980c-b5171a29e7dc
+Oct-01 11:01:16.991 [main] DEBUG nextflow.Session - Run name: nice_nobel
+Oct-01 11:01:16.993 [main] DEBUG nextflow.Session - Executor pool size: 8
+Oct-01 11:01:17.003 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+Oct-01 11:01:17.009 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Oct-01 11:01:17.040 [main] DEBUG nextflow.cli.CmdRun - 
+  Version: 26.04.4 build 12445
+  Created: 17-06-2026 16:30 UTC (18:30 SAST)
+  System: Linux 7.0.0-31-generic
+  Runtime: Groovy 4.0.31 on Java HotSpot(TM) 64-Bit Server VM 26.0.1+8-34
+  Encoding: UTF-8 (UTF-8)
+  Process: 3205137@danie-schutte-ubuntu [127.0.1.1]
+  CPUs: 8 - Mem: 15 GB (2.3 GB) - Swap: 4 GB (4 GB)
+Oct-01 11:01:17.075 [main] DEBUG nextflow.Session - Work-dir: /server_home/danies/EpiGenator/epigenator/.nf-test/tests/39786711c4dd2931ba9ed4eae9c6524d/work [nfs]
+Oct-01 11:01:17.120 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+Oct-01 11:01:17.130 [main] DEBUG nextflow.Session - Observer factory (v2): LinObserverFactory
+Oct-01 11:01:17.132 [main] DEBUG nextflow.Session - Observer factory (v2): DefaultObserverFactory
+Oct-01 11:01:17.148 [main] DEBUG nextflow.Session - Observer factory (v2): ValidationObserverFactory
+Oct-01 11:01:17.173 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+Oct-01 11:01:17.181 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 9; maxThreads: 1000
+Oct-01 11:01:17.304 [main] DEBUG nextflow.Session - Session start
+Oct-01 11:01:17.314 [main] DEBUG nextflow.trace.TraceFileObserver - Workflow started -- trace file: /server_home/danies/EpiGenator/epigenator/.nf-test/tests/39786711c4dd2931ba9ed4eae9c6524d/meta/trace.csv
+Oct-01 11:01:17.322 [main] DEBUG nextflow.script.ScriptLoaderFactory - Using script parser v2
+Oct-01 11:01:20.729 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+Oct-01 11:01:20.874 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsSummaryMap:paramsSummaryMap]; plugin Id: nf-schema
+Oct-01 11:01:20.882 [main] DEBUG n.validation.config.ValidationConfig - Set `validation.monochromeLogs` to true due to the ANSI log settings.
+Oct-01 11:01:20.884 [main] DEBUG n.validation.config.ValidationConfig - Added the following parameters to the ignored parameters: [genomes]
+Oct-01 11:01:21.092 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsSummaryLog:paramsSummaryLog]; plugin Id: nf-schema
+Oct-01 11:01:21.093 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [validateParameters:validateParameters]; plugin Id: nf-schema
+Oct-01 11:01:21.095 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsHelp:paramsHelp]; plugin Id: nf-schema
+Oct-01 11:01:21.102 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsSummaryMap:paramsSummaryMap]; plugin Id: nf-schema
+Oct-01 11:01:21.103 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [samplesheetToList:samplesheetToList]; plugin Id: nf-schema
+Oct-01 11:01:21.105 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsHelp:paramsHelp]; plugin Id: nf-schema
+Oct-01 11:01:21.237 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsSummaryMap:paramsSummaryMap]; plugin Id: nf-schema
+Oct-01 11:01:21.238 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [samplesheetToList:samplesheetToList]; plugin Id: nf-schema
+Oct-01 11:01:21.240 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsHelp:paramsHelp]; plugin Id: nf-schema
+Oct-01 11:01:21.266 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsSummaryMap:paramsSummaryMap]; plugin Id: nf-schema
+Oct-01 11:01:21.267 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [samplesheetToList:samplesheetToList]; plugin Id: nf-schema
+Oct-01 11:01:21.268 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsHelp:paramsHelp]; plugin Id: nf-schema
+Oct-01 11:01:21.295 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsSummaryMap:paramsSummaryMap]; plugin Id: nf-schema
+Oct-01 11:01:21.295 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [samplesheetToList:samplesheetToList]; plugin Id: nf-schema
+Oct-01 11:01:21.297 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsHelp:paramsHelp]; plugin Id: nf-schema
+Oct-01 11:01:21.312 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsSummaryMap:paramsSummaryMap]; plugin Id: nf-schema
+Oct-01 11:01:21.313 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [samplesheetToList:samplesheetToList]; plugin Id: nf-schema
+Oct-01 11:01:21.314 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsHelp:paramsHelp]; plugin Id: nf-schema
+Oct-01 11:01:21.331 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsSummaryMap:paramsSummaryMap]; plugin Id: nf-schema
+Oct-01 11:01:21.331 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [samplesheetToList:samplesheetToList]; plugin Id: nf-schema
+Oct-01 11:01:21.334 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsHelp:paramsHelp]; plugin Id: nf-schema
+Oct-01 11:01:21.348 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsSummaryMap:paramsSummaryMap]; plugin Id: nf-schema
+Oct-01 11:01:21.349 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [samplesheetToList:samplesheetToList]; plugin Id: nf-schema
+Oct-01 11:01:21.350 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsHelp:paramsHelp]; plugin Id: nf-schema
+Oct-01 11:01:21.385 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  _nf_script_ebbbc8dc074b3936: /server_home/danies/EpiGenator/epigenator/subworkflows/local/analyse_data/main.nf
+  _nf_script_ed85138ad6934087: /server_home/danies/EpiGenator/epigenator/modules/nf-core/deeptools/bamcoverage/main.nf
+  _nf_script_bd386ac7cb73bf5f: /server_home/danies/EpiGenator/epigenator/modules/nf-core/picard/addorreplacereadgroups/main.nf
+  _nf_script_fbc87a5902613030: /server_home/danies/EpiGenator/epigenator/subworkflows/local/seacr/main.nf
+  _nf_script_29db70da85f3fa5f: /server_home/danies/EpiGenator/epigenator/modules/nf-core/star/align/main.nf
+  _nf_script_5986b8516af21e22: /server_home/danies/EpiGenator/epigenator/subworkflows/local/utils_nfcore_epigenator_pipeline/main.nf
+  _nf_script_4dd34335f5c0f6e6: /server_home/danies/EpiGenator/epigenator/subworkflows/nf-core/utils_nfcore_pipeline/main.nf
+  _nf_script_1ebe62f2569c7cac: /server_home/danies/EpiGenator/epigenator/modules/nf-core/macs3/callpeak/main.nf
+  _nf_script_bed7b2b4d8dc9fe1: /server_home/danies/EpiGenator/epigenator/modules/nf-core/samtools/sort/main.nf
+  _nf_script_7a6834c8f09edd6e: /server_home/danies/EpiGenator/epigenator/modules/nf-core/deeptools/plotfingerprint/main.nf
+  _nf_script_61e7afdcd0dcd791: /server_home/danies/EpiGenator/epigenator/modules/nf-core/star/genomegenerate/main.nf
+  _nf_script_b4d695e6b920fb5f: /server_home/danies/EpiGenator/epigenator/subworkflows/local/macs/main.nf
+  _nf_script_d840d5db4eb2e598: /server_home/danies/EpiGenator/epigenator/modules/nf-core/multiqc/main.nf
+  _nf_script_54e04e3263c30048: /server_home/danies/EpiGenator/epigenator/modules/nf-core/seacr/callpeak/main.nf
+  _nf_script_f51a5db50ba70b61: /server_home/danies/EpiGenator/epigenator/modules/nf-core/samtools/flagstat/main.nf
+  _nf_script_22509d8658e143d6: /server_home/danies/EpiGenator/epigenator/modules/nf-core/hisat2/align/main.nf
+  _nf_script_b13673a8f5f5d1b3: /server_home/danies/EpiGenator/epigenator/modules/nf-core/bwamem3/index/main.nf
+  _nf_script_c2d05c1d7202e802: /server_home/danies/EpiGenator/epigenator/modules/nf-core/samtools/faidx/main.nf
+  _nf_script_a6f277ae3fcfa967: /server_home/danies/EpiGenator/epigenator/modules/nf-core/hisat2/extractsplicesites/main.nf
+  _nf_script_ce148427283c7ac3: /server_home/danies/EpiGenator/epigenator/subworkflows/nf-core/utils_nfschema_plugin/main.nf
+  _nf_script_2dd0796a6febe9f6: /server_home/danies/EpiGenator/epigenator/modules/nf-core/samtools/idxstats/main.nf
+  _nf_script_1218612a665da165: /server_home/danies/EpiGenator/epigenator/modules/nf-core/bwamem3/mem/main.nf
+  _nf_script_3a14b9961a58323e: /server_home/danies/EpiGenator/epigenator/modules/nf-core/hisat2/build/main.nf
+  _nf_script_214a3baf69fa0dc9: /server_home/danies/EpiGenator/epigenator/modules/local/linux/samtools/view_count/main.nf
+  _nf_script_b74acc9d8474cfff: /server_home/danies/EpiGenator/epigenator/modules/nf-core/samtools/index/main.nf
+  _nf_script_c1781a3274462b54: /server_home/danies/EpiGenator/epigenator/modules/nf-core/picard/markduplicates/main.nf
+  _nf_script_9eb19bb70ea89211: /server_home/danies/EpiGenator/epigenator/modules/nf-core/bowtie2/build/main.nf
+  _nf_script_8c3cf2b140b23b87: /server_home/danies/EpiGenator/epigenator/subworkflows/local/align_data/main.nf
+  _nf_script_6d834b12a5104596: /server_home/danies/EpiGenator/epigenator/workflows/epigenator.nf
+  _nf_script_af49cae762174c65: /server_home/danies/EpiGenator/epigenator/modules/local/r/chipseeker/main.nf
+  _nf_script_f892a013296e3808: /server_home/danies/EpiGenator/epigenator/modules/nf-core/trimgalore/main.nf
+  _nf_script_bf5dc556864ca75f: /server_home/danies/EpiGenator/epigenator/modules/nf-core/gunzip/main.nf
+  _nf_script_6ebee1c0c44ef57e: /server_home/danies/EpiGenator/epigenator/modules/local/python/annotation_index/main.nf
+  _nf_script_6ec122f7cf87afb1: /server_home/danies/EpiGenator/epigenator/subworkflows/nf-core/bam_sort_stats_samtools/main.nf
+  _nf_script_44584ad1b5f7f675: /server_home/danies/EpiGenator/epigenator/modules/nf-core/bowtie2/align/main.nf
+  _nf_script_100ec06fc3063045: /server_home/danies/EpiGenator/epigenator/modules/local/python/consensus_peaks/main.nf
+  _nf_script_08b4fdfeb01e0b00: /server_home/danies/EpiGenator/epigenator/modules/nf-core/khmer/uniquekmers/main.nf
+  _nf_script_65ff391607e18d06: /server_home/danies/EpiGenator/epigenator/modules/nf-core/fastqc/main.nf
+  _nf_script_e84e2d692c9653af: /server_home/danies/EpiGenator/epigenator/modules/nf-core/samtools/view/main.nf
+  _nf_script_5c500b6c025f2977: /server_home/danies/EpiGenator/epigenator/modules/nf-core/bedtools/intersect/main.nf
+  _nf_script_5aeb5832393c64c2: /server_home/danies/EpiGenator/epigenator/modules/local/python/validate_condition_and_replicate_number/main.nf
+  _nf_script_e23f018716375f0f: /server_home/danies/EpiGenator/epigenator/subworkflows/nf-core/utils_nextflow_pipeline/main.nf
+  _nf_script_2c7204c2a3028d07: /server_home/danies/EpiGenator/epigenator/modules/nf-core/subread/featurecounts/main.nf
+  _nf_script_f54668da643eee56: /server_home/danies/EpiGenator/epigenator/modules/local/python/geneformatter/main.nf
+  _nf_script_a4f423214d1df713: /server_home/danies/EpiGenator/epigenator/modules/local/python/merge_files/main.nf
+  _nf_script_0004fa67a5dd492b: /server_home/danies/EpiGenator/epigenator/modules/nf-core/samtools/stats/main.nf
+  _nf_script_1fee419de1708642: /server_home/danies/EpiGenator/epigenator/subworkflows/local/bam_stats/main.nf
+  _nf_script_a3cb0f42a8ef4465: /server_home/danies/EpiGenator/epigenator/subworkflows/nf-core/bam_stats_samtools/main.nf
+  _nf_script_3b635665fc9521b2: /server_home/danies/EpiGenator/epigenator/modules/local/r/txdbmaker/main.nf
+  Main: /server_home/danies/EpiGenator/epigenator/main.nf
+  _nf_script_db7e6bf52ebed08b: /server_home/danies/EpiGenator/epigenator/modules/local/python/pydeseq2/main.nf
+  _nf_script_ea967a1d57f24c86: /server_home/danies/EpiGenator/epigenator/modules/local/linux/samplesheet_create/main.nf
+Oct-01 11:01:21.385 [main] DEBUG nextflow.Session - Session aborted -- Cause: Please provided input data using --input.
+Oct-01 11:01:21.398 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=0; failedCount=0; ignoredCount=0; cachedCount=0; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=0ms; failedDuration=0ms; cachedDuration=0ms;loadCpus=0; loadMemory=0; peakRunning=0; peakCpus=0; peakMemory=0; ]
+Oct-01 11:01:21.409 [main] DEBUG nextflow.trace.ReportObserver - Workflow completed -- rendering execution report
+Oct-01 11:01:22.083 [main] DEBUG nextflow.trace.TimelineObserver - Workflow completed -- rendering execution timeline
+Oct-01 11:01:22.183 [main] DEBUG nextflow.trace.TraceFileObserver - Workflow completed -- saving trace file
+Oct-01 11:01:22.201 [main] ERROR nextflow.cli.Launcher - @unknown
+nextflow.exception.WorkflowScriptErrorException: Please provided input data using --input.
+	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:321)
+	at nextflow.Nextflow.error(Nextflow.groovy:253)
+	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:321)
+	at Main$_runScript_closure2$_closure4.doCall(Main:290)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:280)
+	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1009)
+	at groovy.lang.Closure.call(Closure.java:433)
+	at groovy.lang.Closure.call(Closure.java:412)
+	at nextflow.script.WorkflowDef.run0(WorkflowDef.groovy:204)
+	at nextflow.script.WorkflowDef.run(WorkflowDef.groovy:187)
+	at nextflow.script.BindableDef.invoke_a(BindableDef.groovy:51)
+	at nextflow.script.BaseScript.run0(BaseScript.groovy:297)
+	at nextflow.script.BaseScript.run(BaseScript.groovy:308)
+	at nextflow.script.parser.v2.ScriptLoaderV2.runScript(ScriptLoaderV2.groovy:99)
+	at nextflow.script.parser.v2.ScriptLoaderV2.runScript(ScriptLoaderV2.groovy)
+	at nextflow.script.ScriptRunner.run(ScriptRunner.groovy:229)
+	at nextflow.script.ScriptRunner.execute(ScriptRunner.groovy:128)
+	at nextflow.cli.CmdRun.run(CmdRun.groovy:442)
+	at nextflow.cli.Launcher.run(Launcher.groovy:526)
+	at nextflow.cli.Launcher.main(Launcher.groovy:686)
